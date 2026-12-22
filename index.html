@@ -1,46 +1,14 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Log in · Svarna Jewellers admin</title>
-<link rel="stylesheet" href="font.css"><link rel="stylesheet" href="admin.css">
-
-</head><body>
-<div class="login">
-  <section class="art" aria-hidden="true">
-    <div class="brand"><div class="mark serif">S</div><div class="name serif">Svarna Jewellers</div></div>
-    <h2 class="serif">Every customer, <em>remembered.</em></h2>
-    <p class="small" style="opacity:.7">Birthdays, gold rates and offers, in one place.</p>
-  </section>
-  <section class="form-wrap">
-    <form id="f" novalidate>
-      <div><h1 class="t-title">Log in</h1><p class="muted small" style="margin-top:4px">For the shop owner.</p></div>
-      <div class="note err" id="err" role="alert" hidden><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>That email or password doesn't match. Try again.</span></div>
-      <div class="field"><label for="e">Email</label><input class="in" id="e" type="email" autocomplete="username" autofocus></div>
-      <div class="field"><label for="p">Password</label><input class="in" id="p" type="password" autocomplete="current-password"></div>
-      <button class="btn" type="submit" style="min-height:48px">Log in</button>
-      <button type="button" class="btn quiet" data-forgot>Forgot password?</button>
-      <p class="micro muted" style="text-align:center">Demo version with sample data. Use the email and password you were given.</p>
-    </form>
-  </section>
-</div>
-<div class="toast" id="toast" role="status" aria-live="polite"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span></span></div>
-<script>
-const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-$$('input[type=password]').forEach(inp => {
-  const w = document.createElement('div'); w.className = 'pw'; inp.before(w); w.append(inp);
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'eye'; b.setAttribute('aria-label', 'Show password'); b.setAttribute('aria-pressed', 'false');
-  const on = '<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>', off = '<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4.4-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>'; b.innerHTML = on; w.append(b);
-  b.addEventListener('click', () => { const show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; b.innerHTML = show ? off : on; b.setAttribute('aria-label', show ? 'Hide password' : 'Show password'); b.setAttribute('aria-pressed', show); inp.focus(); });
-});
-const inr = n => '₹' + Number(n).toLocaleString('en-IN');
-function toast(msg) { const t = $('#toast'); t.querySelector('span').textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600); }
-$('.menu-btn')?.addEventListener('click', () => $('.side').classList.toggle('open'));
-$('.side')?.addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('open'); });
-$$('[data-toast]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); toast(b.dataset.toast); }));
-
-const H = ['fd73a68e9353ec3650fd2f15b035bd7d77a621b033127b1b9e7e06159a2cc86a', '7536cdc0f4f603cb93f2dd57345d694af2ed731d22b3685085a90c3330c9400b'];
-const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
-if (sessionStorage.svarna === '1') location.replace('today.html');
-$('#f').addEventListener('submit', async e => { e.preventDefault(); const ok = (await sha($('#e').value.trim().toLowerCase())) === H[0] && (await sha($('#p').value)) === H[1]; $('#err').hidden = ok; $('#p').classList.toggle('bad', !ok); $('#e').classList.toggle('bad', !ok); if (ok) { sessionStorage.svarna = '1'; location.href = 'today.html'; } else { $('#p').value = ''; $('#p').focus(); } });
-$('[data-forgot]').addEventListener('click', () => { toast('A reset link would be sent to the owner email'); });
-</script></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in, Svarna Jewellers admin</title><meta name="theme-color" content="#3c274a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233c274a'/%3E%3Cpath d='M16 5l7 9-7 13-7-13z' fill='none' stroke='%23c2af97' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="font.css?v=da292e9c"><link rel="stylesheet" href="admin.css?v=9d5776d4">
+</head><body data-page="login"><div class="login">
+<section class="art"><svg class="pendant"  viewBox="0 0 400 300" fill="none" stroke="#c2af97" aria-hidden="true"><path d="M20 0C70 96 134 142 200 146C266 142 330 96 380 0" stroke-opacity=".45" stroke-width="1.5"/><path d="M200 146C134 142 70 96 20 0M200 146C266 142 330 96 380 0" stroke-width="7" stroke-linecap="round" stroke-dasharray=".1 13" stroke-dashoffset="-14"/><circle cx="200" cy="150" r="7" fill="#c2af97" stroke="none"/><path d="M200 160l38 52-38 78-38-78z" fill="#c2af97" fill-opacity=".14" stroke-width="2.5" stroke-linejoin="round"/><path d="M162 212h76M200 160l-15 52 15 78 15-78z" stroke-opacity=".7" stroke-width="1.5" stroke-linejoin="round"/></svg><h2>Every customer, remembered.</h2><p>Birthdays, gold rates and offers in one place.</p></section>
+<main class="form-wrap"><form class="form" id="f" novalidate><div class="brand"><div class="mark serif">S</div><div class="name serif">Svarna<span>Jewellers</span></div></div><div><h1>Log in</h1><p class="muted" style="margin-top:8px">Manage your shop's customer app.</p></div>
+<div class="note err" id="err" role="alert" hidden><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>That email or password doesn't match. Try again.</span></div>
+<div class="field"><label for="e">Email</label><input class="in" id="e" type="email" autocomplete="username"></div>
+<div class="field"><label for="p">Password</label><input class="in" id="p" type="password" autocomplete="current-password"></div>
+<button class="btn" type="submit" style="min-height:52px;border-radius:26px">Log in</button><button type="button" class="btn quiet" id="forgot">Forgot password?</button>
+<p class="small muted" style="text-align:center">Demo with sample data.</p></form></main></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="icons.js?v=590df1d3"></script><script src="data.js?v=b9603c76"></script><script src="app.js?v=fbc25af6"></script></body></html>

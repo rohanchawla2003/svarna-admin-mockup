@@ -1,170 +1,47 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Notifications · Svarna Jewellers admin</title>
-<link rel="stylesheet" href="font.css"><link rel="stylesheet" href="admin.css">
-<script>if(sessionStorage.svarna!=='1')location.replace('index.html')</script>
-</head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notifications, Svarna Jewellers admin</title><meta name="theme-color" content="#3c274a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233c274a'/%3E%3Cpath d='M16 5l7 9-7 13-7-13z' fill='none' stroke='%23c2af97' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="font.css?v=da292e9c"><link rel="stylesheet" href="admin.css?v=9d5776d4">
+<script>if(sessionStorage.svarna!=='1'&&location.hostname!=='127.0.0.1')location.replace('index.html')</script>
+</head><body data-page="notify">
 <div class="shell">
-<aside class="side" aria-label="Main">
-  <div class="brand"><div class="mark serif">S</div><div class="name serif">Svarna Jewellers<span>Admin</span></div></div>
-  <nav class="nav"><a href="today.html"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Today</span></a><a href="customers.html"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6M18 14.8c2 .6 3.2 2.3 3.5 5.2"/></svg><span>Customers</span><span class="count">248</span></a><a href="gold.html"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 3 4-8 5 6"/><path d="M3 21h18"/></svg><span>Gold rates</span></a><a href="offers.html"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5V4a1 1 0 0 1 1-1h8.5a1 1 0 0 1 .7.3l7.5 7.5a1 1 0 0 1 0 1.4l-8.5 8.5a1 1 0 0 1-1.4 0L3.3 13.2a1 1 0 0 1-.3-.7z"/><circle cx="8" cy="8" r="1.4"/></svg><span>Offers</span></a><a href="redeem.html"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M9 12l2 2 4-4"/></svg><span>Redeem a code</span></a><a href="notify.html" aria-current="page"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Notifications</span></a><a href="referrals.html"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-2-4-6-3-5 0 .5 1.5 3 1 5 0zM12 8c2-4 6-3 5 0-.5 1.5-3 1-5 0z"/></svg><span>Referrals and reviews</span></a><a href="settings.html"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></a></nav>
-  <div class="who"><div class="av">OW</div><div><div class="w6">Owner</div><div class="micro" style="opacity:.7">Signed in</div></div><button aria-label="Log out" onclick="sessionStorage.removeItem('svarna');location.href='index.html'"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9"/></svg></button></div>
-</aside>
-<main class="main">
-  <div class="top">
-    <button class="menu-btn" aria-label="Open menu"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <div class="lead"><h1 class="t-title">Notifications</h1><p>Messages that go out by themselves, and messages you send yourself.</p></div>
-    
-  </div>
-  
-<div class="seg" id="tabs" role="tablist" aria-label="Notifications" style="margin-bottom:24px">
-  <button role="tab" aria-pressed="true" data-tab="sched">Scheduled</button>
-  <button role="tab" aria-pressed="false" data-tab="manual">Manual</button>
-</div>
-<div class="stack" id="tab-sched">
-  <div class="seg" id="sub" role="tablist" aria-label="Scheduled" style="justify-self:start">
-    <button role="tab" aria-pressed="true" data-sub="auto">Scheduled automatically</button>
-    <button role="tab" aria-pressed="false" data-sub="you">Scheduled by you <span class="micro" id="sc">(2)</span></button>
-  </div>
-<div class="stack" id="sub-you" hidden>
-  <section class="panel">
-    <header><h2>Waiting to go out</h2><button class="btn small" id="newsched"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Schedule a message</button></header>
-    <div class="tbl-wrap"><table><thead><tr><th>Message</th><th>To</th><th>Goes out</th><th class="r">Actions</th></tr></thead><tbody id="sq"></tbody></table></div>
-    <div class="empty" id="sq-empty" hidden><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><strong>Nothing scheduled</strong><span>Schedule a festival offer ahead of time and it goes out by itself.</span><button class="btn small" data-gosend>Schedule a message</button></div>
-    <div class="note" style="margin-top:16px"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span>Scheduled messages are sent from our server, so they go out even if you are not logged in.</span></div>
-  </section>
-</div>
-<div class="stack" id="sub-auto">
-  <div class="note"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span><b>These run every day without you.</b> Our server finds who has a birthday or anniversary and sends at the time you pick. Nothing to press.</span></div>
-  
-<section class="panel" id="r-bday" aria-labelledby="h-bday">
-  <header><h2 id="h-bday">Birthday wishes</h2><label class="small" style="display:flex;gap:12px;align-items:center"><span id="st-bday">On</span><span class="switch"><input type="checkbox" checked data-rule="bday" aria-label="Birthday wishes on or off"><i></i></span></label></header>
-  <div class="note warn" id="off-bday" hidden style="margin-bottom:16px"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span><b>Birthday wishes are off.</b> 3 customers due in the next 7 days will not get one.</span></div>
-  <div class="split" data-body="bday">
-    <div class="form">
-      <div class="two">
-        <div class="field"><label for="w-bday">Send</label><select class="in" id="w-bday"><option selected>On the day</option><option>1 day before</option><option>3 days before</option><option>1 week before</option></select></div>
-        <div class="field"><label for="t-bday">At</label><select class="in" id="t-bday"><option>8:00 am</option><option selected>9:00 am</option><option>10:00 am</option><option>11:00 am</option><option>5:00 pm</option></select></div>
-      </div>
-      <div class="field"><label for="g-bday">Gift that comes with it</label><select class="in" id="g-bday"><option selected>Birthday gift: 10% off making charges, 7 days</option><option>No gift, only the wish</option></select><span class="hint">The coupon appears in the customer's Offers tab.</span></div>
-      <div class="field"><label for="ti-bday">Title</label><input class="in" id="ti-bday" value="Happy birthday, {name}"></div>
-      <div class="field"><label for="bo-bday">Message</label><textarea class="in" id="bo-bday" rows="3">Your birthday gift is here: 10% off making charges for 7 days.</textarea><span class="hint">{name} becomes the customer's first name.</span></div>
-      <div><button class="btn" data-save="bday">Save</button></div>
-    </div>
-    <div>
-      <div class="notif" style="background:var(--sand-soft)"><div class="ic serif">S</div><div><div class="l1"><span>SVARNA JEWELLERS</span><span>9:00 am</span></div><div class="tt" id="pt-bday"></div><div class="bd" id="pb-bday"></div></div></div>
-      <h3 style="margin:24px 0 4px">Coming up</h3>
-      <ul class="rows" id="up-bday"><li data-skip-row><div class="grow"><div class="w6">Priya Sharma</div><div class="small muted">Today, 9:00 am</div></div><span class="small ok-t"><span class="dot ok"></span>Sent</span></li><li data-skip-row><div class="grow"><div class="w6">Rohit Verma</div><div class="small muted">Today, 9:00 am</div></div><button class="btn quiet small" data-skip>Skip</button></li><li data-skip-row><div class="grow"><div class="w6">Sunita Rao</div><div class="small muted">Tomorrow, 9:00 am</div></div><button class="btn quiet small" data-skip>Skip</button></li><li data-skip-row><div class="grow"><div class="w6">Kavita Menon</div><div class="small muted">27 December, 9:00 am</div></div><button class="btn quiet small" data-skip>Skip</button></li></ul>
-    </div>
-  </div>
-</section>
-  
-<section class="panel" id="r-ann" aria-labelledby="h-ann">
-  <header><h2 id="h-ann">Anniversary wishes</h2><label class="small" style="display:flex;gap:12px;align-items:center"><span id="st-ann">On</span><span class="switch"><input type="checkbox" checked data-rule="ann" aria-label="Anniversary wishes on or off"><i></i></span></label></header>
-  <div class="note warn" id="off-ann" hidden style="margin-bottom:16px"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span><b>Anniversary wishes are off.</b> 3 customers due in the next 7 days will not get one.</span></div>
-  <div class="split" data-body="ann">
-    <div class="form">
-      <div class="two">
-        <div class="field"><label for="w-ann">Send</label><select class="in" id="w-ann"><option selected>On the day</option><option>1 day before</option><option>3 days before</option><option>1 week before</option></select></div>
-        <div class="field"><label for="t-ann">At</label><select class="in" id="t-ann"><option>8:00 am</option><option selected>9:00 am</option><option>10:00 am</option><option>11:00 am</option><option>5:00 pm</option></select></div>
-      </div>
-      <div class="field"><label for="g-ann">Gift that comes with it</label><select class="in" id="g-ann"><option selected>Anniversary gift: 10% off making charges, 7 days</option><option>No gift, only the wish</option></select><span class="hint">The coupon appears in the customer's Offers tab.</span></div>
-      <div class="field"><label for="ti-ann">Title</label><input class="in" id="ti-ann" value="Happy anniversary, {name}"></div>
-      <div class="field"><label for="bo-ann">Message</label><textarea class="in" id="bo-ann" rows="3">A gift for you both: 10% off making charges for 7 days.</textarea><span class="hint">{name} becomes the customer's first name.</span></div>
-      <div><button class="btn" data-save="ann">Save</button></div>
-    </div>
-    <div>
-      <div class="notif" style="background:var(--sand-soft)"><div class="ic serif">S</div><div><div class="l1"><span>SVARNA JEWELLERS</span><span>9:00 am</span></div><div class="tt" id="pt-ann"></div><div class="bd" id="pb-ann"></div></div></div>
-      <h3 style="margin:24px 0 4px">Coming up</h3>
-      <ul class="rows" id="up-ann"><li data-skip-row><div class="grow"><div class="w6">Anil and Meera Kapoor</div><div class="small muted">Today, 9:00 am</div></div><button class="btn quiet small" data-skip>Skip</button></li><li data-skip-row><div class="grow"><div class="w6">Deepak and Nisha Jain</div><div class="small muted">25 December, 9:00 am</div></div><button class="btn quiet small" data-skip>Skip</button></li><li data-skip-row><div class="grow"><div class="w6">Vikram and Rhea Singh</div><div class="small muted">9 January, 9:00 am</div></div><button class="btn quiet small" data-skip>Skip</button></li></ul>
-    </div>
-  </div>
-</section>
-  <section class="panel"><div class="rows"><div class="row"><div class="grow"><div class="w6">Gold price alerts</div><div class="small muted">Sent the moment 24K falls to a customer's price. Nothing to schedule.</div></div><a class="btn ghost small" href="gold.html">See who is waiting</a></div></div></section>
-</div>
-</div>
-<div class="stack" id="tab-manual" hidden>
-<section class="panel">
-  <header><h2>Send a message yourself</h2><span class="tip"><button type="button" class="tipbtn" aria-label="About manual messages" aria-describedby="tip1"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg></button><span class="tipbox" role="tooltip" id="tip1">Send notifications manually. The automatic birthday and anniversary messages are not cancelled.</span></span></header>
-  <div class="split">
-    <form class="form" id="nf" novalidate>
-      <div class="field"><span class="lbl">Start from</span><div class="chips" id="tp"><button type="button" class="chip" aria-pressed="false" data-t="bday">Birthday</button><button type="button" class="chip" aria-pressed="false" data-t="ann">Anniversary</button><button type="button" class="chip" aria-pressed="true" data-t="fest">Festival</button><button type="button" class="chip" aria-pressed="false" data-t="rev">Review request</button></div></div>
-      <div class="two">
-        <div class="field"><label for="aud">Send to</label><select class="in" id="aud"><option data-n="248">Everyone (248)</option><option data-n="14">Birthday this month (14)</option><option data-n="9">Anniversary this month (9)</option><option data-n="12">New this week (12)</option><option data-n="27">Waiting for a gold fall (27)</option></select></div>
-        <div class="field"><span class="lbl">When</span><div class="seg" id="when" role="group" aria-label="When"><button type="button" aria-pressed="true" data-w="now">Now</button><button type="button" aria-pressed="false" data-w="later">Pick a time</button></div></div>
-      </div>
-      <div class="field" id="timef" hidden><label for="dt">Send on</label><input class="in" id="dt" type="datetime-local" value="2026-12-24T09:00"></div>
-      <div class="field"><label for="tt">Title</label><input class="in" id="tt" maxlength="40" value="Diwali Dhamaka"><span class="hint" id="tc"></span></div>
-      <div class="field"><label for="bd">Message</label><textarea class="in" id="bd" maxlength="120">25% off making charges. Ends soon, come in and see the new collection.</textarea><span class="hint">Use {name} to put each customer's first name in.</span></div>
-      <div><button class="btn" id="go" type="submit"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><span>Send to 248 customers</span></button></div>
-    </form>
-    <aside class="pin" aria-label="Preview on a phone"><p class="small muted" style="text-align:center;margin-bottom:12px">Preview on a customer's phone</p>
-      <div class="phone"><div class="scr"><div class="clock"><b>9:41</b><span>Tuesday, 22 December</span></div>
-        <div class="notif"><div class="ic serif">S</div><div><div class="l1"><span>SVARNA JEWELLERS</span><span>now</span></div><div class="tt" id="pt">Diwali Dhamaka</div><div class="bd" id="pb"></div></div></div>
-      </div></div>
-    </aside>
-  </div>
-</section>
-<section class="panel"><header><h2>Sent so far</h2></header><div class="tbl-wrap"><table><thead><tr><th>Message</th><th>To</th><th>When</th><th class="r">Status</th></tr></thead><tbody id="hist">
-  <tr><td><div class="w6">Happy birthday, Priya</div></td><td>1 customer</td><td>22 Dec, 9:00 am</td><td class="r small ok-t"><span class="dot ok"></span>Sent</td></tr>
-  <tr><td><div class="w6">Gold falls to ₹1,25,000</div></td><td>11 customers</td><td>20 Dec, 2:15 pm</td><td class="r small ok-t"><span class="dot ok"></span>Sent</td></tr>
-  <tr><td><div class="w6">New Year surprise</div></td><td>Everyone (248)</td><td>31 Dec, 9:00 am</td><td class="r small muted"><span class="dot plum"></span>Scheduled</td></tr>
-  <tr><td><div class="w6">Diwali Dhamaka</div></td><td>Everyone (248)</td><td>12 Nov, 10:00 am</td><td class="r small ok-t"><span class="dot ok"></span>Sent</td></tr>
-</tbody></table></div></section></div>
-</main></div>
-<div class="toast" id="toast" role="status" aria-live="polite"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span></span></div>
-<script>
-const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-$$('input[type=password]').forEach(inp => {
-  const w = document.createElement('div'); w.className = 'pw'; inp.before(w); w.append(inp);
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'eye'; b.setAttribute('aria-label', 'Show password'); b.setAttribute('aria-pressed', 'false');
-  const on = '<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>', off = '<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4.4-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>'; b.innerHTML = on; w.append(b);
-  b.addEventListener('click', () => { const show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; b.innerHTML = show ? off : on; b.setAttribute('aria-label', show ? 'Hide password' : 'Show password'); b.setAttribute('aria-pressed', show); inp.focus(); });
-});
-const inr = n => '₹' + Number(n).toLocaleString('en-IN');
-function toast(msg) { const t = $('#toast'); t.querySelector('span').textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600); }
-$('.menu-btn')?.addEventListener('click', () => $('.side').classList.toggle('open'));
-$('.side')?.addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('open'); });
-$$('[data-toast]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); toast(b.dataset.toast); }));
-
-const T = {"bday":["Happy birthday, {name}","Your birthday gift is here: 10% off making charges for 7 days."],"ann":["Happy anniversary, {name}","A gift for you both: 10% off making charges for 7 days."],"fest":["Diwali Dhamaka","25% off making charges. Ends soon, come in and see the new collection."],"rev":["How was your visit?","Tell us in one minute. It helps us look after you better."]};
-function pv() {
-  const t = $('#tt').value, b = $('#bd').value; $('#pt').textContent = t.replace('{name}', 'Priya') || 'Title'; $('#pb').textContent = b.replace('{name}', 'Priya') || 'Your message shows here';
-  $('#tc').textContent = t.length + ' of 40'; const o = $('#aud').selectedOptions[0], n = o.dataset.n;
-  $('#go span').textContent = ($('#when button[aria-pressed=true]').dataset.w === 'later' ? 'Schedule for ' : 'Send to ') + n + ' customers';
-}
-$('#tp').addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; $$('#tp .chip').forEach(x => x.setAttribute('aria-pressed', x === c)); $('#tt').value = T[c.dataset.t][0]; $('#bd').value = T[c.dataset.t][1]; pv(); });
-$('#when').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#when button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#timef').hidden = b.dataset.w !== 'later'; pv(); });
-['tt', 'bd', 'aud'].forEach(id => $('#' + id).addEventListener('input', pv));
-$('#nf').addEventListener('submit', e => { e.preventDefault(); if (!$('#tt').value.trim() || !$('#bd').value.trim()) { toast('Add a title and a message first'); return; } const later = $('#when button[aria-pressed=true]').dataset.w === 'later'; if (later) { SQ.push([$('#tt').value, $('#aud').value, new Date($('#dt').value).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })]); drawQ(); } $('#hist').insertAdjacentHTML('afterbegin', '<tr><td><div class="w6">' + $('#tt').value + '</div></td><td>' + $('#aud').value + '</td><td>' + (later ? '24 Dec, 9:00 am' : 'Just now') + '</td><td class="r small ' + (later ? 'muted' : 'ok-t') + '"><span class="dot ' + (later ? 'plum' : 'ok') + '"></span>' + (later ? 'Scheduled' : 'Sent') + '</td></tr>'); toast(later ? 'Scheduled. Find it under Scheduled, then Scheduled by you.' : 'Sent to ' + $('#aud').selectedOptions[0].dataset.n + ' customers'); });
-pv();
-/* tabs */
-const SQ = [['New Year surprise', 'Everyone (248)', '31 Dec, 9:00 am'], ['Republic Day offer', 'Everyone (248)', '26 Jan, 10:00 am']];
-function drawQ() {
-  $('#sq').innerHTML = SQ.map((r, i) => '<tr><td><div class="w6">' + r[0] + '</div></td><td>' + r[1] + '</td><td>' + r[2] + '</td><td class="r"><button class="btn quiet small" data-edit="' + i + '">Edit</button><button class="btn quiet small" data-cancel="' + i + '">Cancel</button></td></tr>').join('');
-  $('#sq-empty').hidden = SQ.length > 0; $('#sq').closest('.tbl-wrap').hidden = SQ.length === 0; $('#sc').textContent = '(' + SQ.length + ')';
-}
-function tab(n) { $$('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === n)); ['sched', 'manual'].forEach(t => $('#tab-' + t).hidden = t !== n); }
-function sub(n) { $$('#sub button').forEach(b => b.setAttribute('aria-pressed', b.dataset.sub === n)); ['auto', 'you'].forEach(t => $('#sub-' + t).hidden = t !== n); }
-$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) tab(b.dataset.tab); });
-$('#sub').addEventListener('click', e => { const b = e.target.closest('button'); if (b) sub(b.dataset.sub); });
-$$('.tipbtn').forEach(b => b.addEventListener('click', () => b.parentElement.classList.toggle('open')));
-document.addEventListener('keydown', e => { if (e.key === 'Escape') $$('.tip.open').forEach(t => t.classList.remove('open')); });
-function goSend() { tab('manual'); $('#when button[data-w=later]').click(); $('#tt').focus(); }
-$('#newsched').onclick = goSend; $('[data-gosend]').onclick = goSend;
-$('#sq').addEventListener('click', e => {
-  const c = e.target.closest('[data-cancel]'), d = e.target.closest('[data-edit]');
-  if (d) { const r = SQ[+d.dataset.edit]; tab('manual'); $('#tt').value = r[0]; $('#when button[data-w=later]').click(); pv(); toast('Change it, then press Schedule'); }
-  if (c) { const i = +c.dataset.cancel, r = SQ.splice(i, 1)[0]; drawQ(); toast('Cancelled "' + r[0] + '". Undo?'); $('#toast').style.pointerEvents = 'auto'; $('#toast').onclick = () => { SQ.splice(i, 0, r); drawQ(); $('#toast').classList.remove('show'); }; }
-});
-drawQ();
-/* automatic rules */
-['bday', 'ann'].forEach(id => {
-  const f = () => { $('#pt-' + id).textContent = $('#ti-' + id).value.replace('{name}', id === 'bday' ? 'Priya' : 'Anil and Meera'); $('#pb-' + id).textContent = $('#bo-' + id).value.replace('{name}', 'Priya'); };
-  ['ti-', 'bo-'].forEach(x => $('#' + x + id).addEventListener('input', f)); f();
-});
-$$('[data-rule]').forEach(sw => sw.addEventListener('change', () => { const id = sw.dataset.rule, on = sw.checked; $('#st-' + id).textContent = on ? 'On' : 'Off'; $('#off-' + id).hidden = on; $('[data-body=' + id + ']').style.opacity = on ? 1 : .45; $('[data-body=' + id + ']').style.pointerEvents = on ? '' : 'none'; toast(on ? 'Turned on. It runs tomorrow at the time you set.' : 'Turned off. Nothing will be sent.'); }));
-$$('[data-save]').forEach(b => b.onclick = () => toast('Saved. The next one goes out at ' + $('#t-' + b.dataset.save).value + '.'));
-document.addEventListener('click', e => { const k = e.target.closest('[data-skip]'); if (!k) return; const li = k.closest('li'); li.dataset.html = k.outerHTML; k.outerHTML = '<span class="small muted">Skipped <button class="btn quiet small" data-unskip>Undo</button></span>'; });
-document.addEventListener('click', e => { const u = e.target.closest('[data-unskip]'); if (!u) return; const li = u.closest('li'); u.parentElement.outerHTML = li.dataset.html; });</script></body></html>
+<aside class="side" id="side"><div class="brand"><div class="mark serif">S</div><div class="name serif">Svarna<span>Jewellers</span></div></div><nav class="nav" aria-label="Main"><a href="today.html"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Today</span></a><a href="customers.html"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6M18 14.8c2 .6 3.2 2.3 3.5 5.2"/></svg><span>Customers</span></a><a href="gold.html"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 3 4-8 5 6"/><path d="M3 21h18"/></svg><span>Gold rates</span></a><a href="offers.html"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5V4a1 1 0 0 1 1-1h8.5a1 1 0 0 1 .7.3l7.5 7.5a1 1 0 0 1 0 1.4l-8.5 8.5a1 1 0 0 1-1.4 0L3.3 13.2a1 1 0 0 1-.3-.7z"/><circle cx="8" cy="8" r="1.4"/></svg><span>Offers</span></a><a href="redeem.html"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M9 12l2 2 4-4"/></svg><span>Redeem a code</span></a><a href="notify.html" aria-current="page"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Notifications</span></a><a href="referrals.html"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-2-4-6-3-5 0 .5 1.5 3 1 5 0zM12 8c2-4 6-3 5 0-.5 1.5-3 1-5 0z"/></svg><span>Referrals and reviews</span></a><a href="settings.html"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></a></nav>
+<div class="who"><span>Signed in as owner</span><button class="iconbtn" id="logout" aria-label="Log out"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9"/></svg></button></div></aside>
+<main class="main"><header class="band tabbed"><div class="toprow"><button class="iconbtn menu-btn" aria-label="Open menu" aria-controls="side" aria-expanded="false"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="lead"><h1>Notifications</h1><p>Messages that go out by themselves, and messages you send yourself.</p></div></div><div class="tabs" id="tabs" role="tablist" aria-label="Notifications"><button role="tab" aria-selected="true" aria-controls="tab-sched" data-tab="sched">Scheduled</button><button role="tab" aria-selected="false" aria-controls="tab-manual" data-tab="manual">Manual</button></div></header>
+<div class="sheet"><div class="pane" id="tab-sched" role="tabpanel"><div class="seg" id="sub" role="tablist" aria-label="Scheduled"><button role="tab" aria-selected="true" data-sub="auto">Scheduled automatically</button><button role="tab" aria-selected="false" data-sub="you">Scheduled by you (<span id="sc"></span>)</button></div>
+<div class="pane" id="sub-auto"><section class="rule" aria-labelledby="h-bday"><div class="lock"><div class="clock"><b id="ck-bday"></b><span>Tuesday, 22 December</span></div><div class="notif"><div class="ic serif">S</div><div><div class="l1"><span>Svarna Jewellers</span><span>now</span></div><b id="pt-bday"></b><div id="pb-bday"></div></div></div></div>
+<div class="block"><div class="head"><h2 class="t-title" id="h-bday">Birthday wishes</h2><label class="onoff"><span id="st-bday">On</span><span class="switch"><input type="checkbox" checked id="sw-bday" aria-label="Birthday wishes"><i></i></span></label></div>
+<div class="note warn" id="off-bday" hidden><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span><b>Birthday wishes are off.</b> 3 customers coming up will not get one.</span></div>
+<form class="form" id="f-bday" novalidate data-viewable data-keep="1" data-edit-label="Edit">
+<div class="two"><div class="field"><label for="w-bday">Send</label><select class="in" id="w-bday"><option>On the day</option><option>1 day before</option><option>3 days before</option><option>1 week before</option></select></div><div class="field"><label for="t-bday">At</label><select class="in" id="t-bday"><option>8:00 am</option><option selected>9:00 am</option><option>10:00 am</option><option>11:00 am</option><option>5:00 pm</option></select></div></div>
+<div class="field" data-view-label="Gift"><label for="g-bday">Gift that comes with it</label><select class="in" id="g-bday"><option>Birthday gift, 10% off for 7 days</option><option>No gift, only the wish</option></select></div>
+<div class="field" data-skip-view><label for="ti-bday">Title</label><input class="in" id="ti-bday" value="Happy birthday, {name}"></div>
+<div class="field" data-skip-view><label for="bo-bday">Message</label><textarea class="in" id="bo-bday" rows="3">Your birthday gift is here: 10% off making charges for 7 days.</textarea><span class="hint">{name} becomes the customer's first name.</span></div>
+<div class="actions"><button class="btn" type="submit">Save</button></div></form>
+<div><h3>Today and coming up</h3><ul class="rows" id="up-bday"><li><div class="grow">Priya Sharma<div class="small muted" data-when>Today, 8:30 am</div></div><span class="st ok-t"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sent</span></li><li><div class="grow">Rohit Verma<div class="small muted" data-when>Today, 9:00 am</div></div><button class="btn quiet" data-skip="no" aria-label="Skip Rohit Verma">Skip</button></li><li><div class="grow">Sunita Rao<div class="small muted" data-when>Tomorrow, 9:00 am</div></div><button class="btn quiet" data-skip="no" aria-label="Skip Sunita Rao">Skip</button></li><li><div class="grow">Kavita Menon<div class="small muted" data-when>27 December, 9:00 am</div></div><button class="btn quiet" data-skip="no" aria-label="Skip Kavita Menon">Skip</button></li></ul></div></div></section>
+<section class="rule" aria-labelledby="h-ann"><div class="lock"><div class="clock"><b id="ck-ann"></b><span>Tuesday, 22 December</span></div><div class="notif"><div class="ic serif">S</div><div><div class="l1"><span>Svarna Jewellers</span><span>now</span></div><b id="pt-ann"></b><div id="pb-ann"></div></div></div></div>
+<div class="block"><div class="head"><h2 class="t-title" id="h-ann">Anniversary wishes</h2><label class="onoff"><span id="st-ann">On</span><span class="switch"><input type="checkbox" checked id="sw-ann" aria-label="Anniversary wishes"><i></i></span></label></div>
+<div class="note warn" id="off-ann" hidden><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span><b>Anniversary wishes are off.</b> 3 customers coming up will not get one.</span></div>
+<form class="form" id="f-ann" novalidate data-viewable data-keep="1" data-edit-label="Edit">
+<div class="two"><div class="field"><label for="w-ann">Send</label><select class="in" id="w-ann"><option>On the day</option><option>1 day before</option><option>3 days before</option><option>1 week before</option></select></div><div class="field"><label for="t-ann">At</label><select class="in" id="t-ann"><option>8:00 am</option><option selected>9:00 am</option><option>10:00 am</option><option>11:00 am</option><option>5:00 pm</option></select></div></div>
+<div class="field" data-view-label="Gift"><label for="g-ann">Gift that comes with it</label><select class="in" id="g-ann"><option>Anniversary gift, 10% off for 7 days</option><option>No gift, only the wish</option></select></div>
+<div class="field" data-skip-view><label for="ti-ann">Title</label><input class="in" id="ti-ann" value="Happy anniversary, {name}"></div>
+<div class="field" data-skip-view><label for="bo-ann">Message</label><textarea class="in" id="bo-ann" rows="3">A gift for you both: 10% off making charges for 7 days.</textarea><span class="hint">{name} becomes the customer's first name.</span></div>
+<div class="actions"><button class="btn" type="submit">Save</button></div></form>
+<div><h3>Today and coming up</h3><ul class="rows" id="up-ann"><li><div class="grow">Anil Kapoor<div class="small muted" data-when>Today, 9:00 am</div></div><button class="btn quiet" data-skip="no" aria-label="Skip Anil Kapoor">Skip</button></li><li><div class="grow">Deepak Jain<div class="small muted" data-when>25 December, 9:00 am</div></div><button class="btn quiet" data-skip="no" aria-label="Skip Deepak Jain">Skip</button></li><li><div class="grow">Vikram Singh<div class="small muted" data-when>9 January, 9:00 am</div></div><button class="btn quiet" data-skip="no" aria-label="Skip Vikram Singh">Skip</button></li></ul></div></div></section>
+<div class="note"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 3 4-8 5 6"/><path d="M3 21h18"/></svg><div class="grow"><b>Gold price alerts</b><br>Sent the moment 24K falls to a customer's price. <a href="gold.html" style="text-decoration:underline;text-underline-offset:4px">See the 27 customers waiting</a></div></div></div>
+<div class="block" id="sub-you" hidden><div class="head"><h2>Waiting to go out</h2><button class="btn" id="newsched"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Schedule a message</button></div><div class="tbl-wrap" id="sq-t"><table><thead><tr><th>Message</th><th>To</th><th>Goes out</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="sq"></tbody></table></div>
+<div class="empty" id="sq-empty" hidden><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><strong>Nothing scheduled</strong><span>Write a festival message early and it goes out on the day.</span><button class="btn ghost" id="newsched2">Schedule a message</button></div></div></div>
+<div class="pane" id="tab-manual" role="tabpanel" hidden><div class="split"><form class="form" id="nf" novalidate><div class="head"><h2 class="t-title" style="flex:none">Send a message</h2><span class="tip"><button type="button" class="tipbtn" aria-label="About manual messages" aria-describedby="tip1"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg></button><span class="tipbox" role="tooltip" id="tip1">Send notifications manually. Automatic ones won't be cancelled.</span></span></div>
+<div class="field"><span class="lbl">Start from</span><div class="chips" id="tp"><button type="button" class="chip" aria-pressed="false" data-t="bday">Birthday</button><button type="button" class="chip" aria-pressed="false" data-t="ann">Anniversary</button><button type="button" class="chip" aria-pressed="true" data-t="fest">Festival</button><button type="button" class="chip" aria-pressed="false" data-t="rev">Review request</button></div></div>
+<div class="field"><label for="aud">Send to</label><select class="in" id="aud"><option>Everyone (248)</option><option>Birthday this month (14)</option><option>Anniversary this month (9)</option><option>New this week (12)</option><option>Waiting for gold to fall (27)</option></select></div>
+<div class="field"><label for="tt">Title</label><input class="in" id="tt" maxlength="40" value="Diwali Dhamaka"><span class="hint" id="terr"></span><span class="hint" id="tc"></span></div>
+<div class="field"><label for="bd">Message</label><textarea class="in" id="bd" maxlength="120">25% off making charges. Two days left, come in and see the new collection.</textarea><span class="hint" id="berr"></span><span class="hint">{name} becomes the customer's first name.</span></div>
+<div class="field"><span class="lbl">When</span><div class="seg" id="when" role="group" aria-label="When"><button type="button" aria-pressed="true" data-w="now">Now</button><button type="button" aria-pressed="false" data-w="later">Pick a time</button></div></div>
+<div class="field" id="timef" hidden><label for="dt">Send on</label><input class="in" id="dt" type="datetime-local" value="2026-12-24T09:00" min="2026-12-22T09:00"></div>
+<div class="actions"><button class="btn" id="go" type="submit"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><span></span></button></div></form>
+<aside aria-label="Preview on a customer's phone"><p class="small muted" style="text-align:center;margin-bottom:12px">On the customer's phone</p><div class="phone"><div class="scr"><div class="bar"><span>8:40</span><i></i></div><div class="clock"><b>8:40</b><span>Tuesday, 22 December</span></div><div class="notif"><div class="ic serif">S</div><div><div class="l1"><span>Svarna Jewellers</span><span>now</span></div><b id="pt"></b><div id="pb"></div></div></div></div></div></aside></div>
+<section class="block"><h2>Sent</h2><div class="tbl-wrap"><table><thead><tr><th>Message</th><th>To</th><th class="r">When</th></tr></thead><tbody id="hist"><tr><td class="w6">Happy birthday, Priya</td><td>Priya Sharma</td><td class="r">Today, 8:30 am</td></tr><tr><td class="w6">How was your visit?</td><td>Neha Gupta</td><td class="r">20 December</td></tr><tr><td class="w6">Diwali Dhamaka</td><td>Everyone (248)</td><td class="r">10 December</td></tr><tr><td class="w6">Wedding season</td><td>Everyone (248)</td><td class="r">1 December</td></tr></tbody></table></div></section></div></div></main></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="icons.js?v=590df1d3"></script><script src="data.js?v=b9603c76"></script><script src="app.js?v=fbc25af6"></script></body></html>
