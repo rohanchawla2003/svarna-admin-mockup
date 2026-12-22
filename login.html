@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in · Svarna Jewellers admin</title>
+<link rel="stylesheet" href="font.css"><link rel="stylesheet" href="admin.css">
+</head><body>
+<div class="login">
+  <section class="art" aria-hidden="true">
+    <div class="brand"><div class="mark serif">S</div><div class="name serif">Svarna Jewellers</div></div>
+    <h2 class="serif">Every customer, <em>remembered.</em></h2>
+    <p class="small" style="opacity:.7">Birthdays, gold rates and offers, in one place.</p>
+  </section>
+  <section class="form-wrap">
+    <form id="f" novalidate>
+      <div><h1 class="t-title">Log in</h1><p class="muted small" style="margin-top:4px">For the shop owner.</p></div>
+      <div class="note err" id="err" role="alert" hidden><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>That email or password doesn't match. Try again.</span></div>
+      <div class="field"><label for="e">Email</label><input class="in" id="e" type="email" autocomplete="username" value="owner@svarna.example"></div>
+      <div class="field"><label for="p">Password</label><input class="in" id="p" type="password" autocomplete="current-password" value="demo1234"></div>
+      <button class="btn" type="submit" style="min-height:48px">Log in</button>
+      <button type="button" class="btn quiet" data-forgot>Forgot password?</button>
+      <p class="micro muted" style="text-align:center">Design preview: any password works. Clear the password to see the error.</p>
+    </form>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span></span></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+function toast(msg) { const t = $('#toast'); t.querySelector('span').textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600); }
+$('.menu-btn')?.addEventListener('click', () => $('.side').classList.toggle('open'));
+$('.side')?.addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('open'); });
+$$('[data-toast]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); toast(b.dataset.toast); }));
+
+$('#f').addEventListener('submit', e => { e.preventDefault(); const bad = !$('#p').value.trim(); $('#err').hidden = !bad; $('#p').classList.toggle('bad', bad); if (!bad) location.href = 'today.html'; else $('#p').focus(); });
+$('[data-forgot]').addEventListener('click', () => { toast('A reset link would be sent to the owner email'); });
+</script></body></html>
