@@ -1,12 +1,40 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Screens · Svarna Jewellers admin</title>
+<title>Log in · Svarna Jewellers admin</title>
 <link rel="stylesheet" href="font.css"><link rel="stylesheet" href="admin.css">
-</head><body><div class="gal">
-<div class="brand" style="color:var(--plum)"><div class="mark serif">S</div><div class="name serif">Svarna Jewellers</div></div>
-<h1 class="t-title" style="margin-top:24px">Admin website: designs</h1>
-<p class="muted" style="margin-top:8px">Dummy data. Open each screen and try it. Narrow the window to see the phone layout.</p>
-<ol>
-<li><a href="login.html"><div><b>Log in</b><span>The owner signs in. Shows the wrong-password message.</span></div></a></li><li><a href="today.html"><div><b>Today</b><span>Birthdays, anniversaries, rate and live offers.</span></div></a></li><li><a href="customers.html"><div><b>Customers</b><span>Search, filter, profile and edit.</span></div></a></li><li><a href="gold.html"><div><b>Gold rates</b><span>Set the rate and see who gets alerted.</span></div></a></li><li><a href="offers.html"><div><b>Offers</b><span>Automatic gifts, festival offers, live phone preview.</span></div></a></li><li><a href="redeem.html"><div><b>Redeem a code</b><span>Valid, already used, expired, not found.</span></div></a></li><li><a href="notify.html"><div><b>Notifications</b><span>Write, preview on a phone, send or schedule.</span></div></a></li><li><a href="referrals.html"><div><b>Referrals and reviews</b><span>Track rewards and ask for reviews.</span></div></a></li><li><a href="settings.html"><div><b>Settings</b><span>Shop, login, terms and privacy.</span></div></a></li>
-</ol></div></body></html>
+
+</head><body>
+<div class="login">
+  <section class="art" aria-hidden="true">
+    <div class="brand"><div class="mark serif">S</div><div class="name serif">Svarna Jewellers</div></div>
+    <h2 class="serif">Every customer, <em>remembered.</em></h2>
+    <p class="small" style="opacity:.7">Birthdays, gold rates and offers, in one place.</p>
+  </section>
+  <section class="form-wrap">
+    <form id="f" novalidate>
+      <div><h1 class="t-title">Log in</h1><p class="muted small" style="margin-top:4px">For the shop owner.</p></div>
+      <div class="note err" id="err" role="alert" hidden><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>That email or password doesn't match. Try again.</span></div>
+      <div class="field"><label for="e">Email</label><input class="in" id="e" type="email" autocomplete="username" autofocus></div>
+      <div class="field"><label for="p">Password</label><input class="in" id="p" type="password" autocomplete="current-password"></div>
+      <button class="btn" type="submit" style="min-height:48px">Log in</button>
+      <button type="button" class="btn quiet" data-forgot>Forgot password?</button>
+      <p class="micro muted" style="text-align:center">Demo version with sample data. Use the email and password you were given.</p>
+    </form>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span></span></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+function toast(msg) { const t = $('#toast'); t.querySelector('span').textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600); }
+$('.menu-btn')?.addEventListener('click', () => $('.side').classList.toggle('open'));
+$('.side')?.addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('open'); });
+$$('[data-toast]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); toast(b.dataset.toast); }));
+
+const H = ['fd73a68e9353ec3650fd2f15b035bd7d77a621b033127b1b9e7e06159a2cc86a', '7536cdc0f4f603cb93f2dd57345d694af2ed731d22b3685085a90c3330c9400b'];
+const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
+if (sessionStorage.svarna === '1') location.replace('today.html');
+$('#f').addEventListener('submit', async e => { e.preventDefault(); const ok = (await sha($('#e').value.trim().toLowerCase())) === H[0] && (await sha($('#p').value)) === H[1]; $('#err').hidden = ok; $('#p').classList.toggle('bad', !ok); $('#e').classList.toggle('bad', !ok); if (ok) { sessionStorage.svarna = '1'; location.href = 'today.html'; } else { $('#p').value = ''; $('#p').focus(); } });
+$('[data-forgot]').addEventListener('click', () => { toast('A reset link would be sent to the owner email'); });
+</script></body></html>
