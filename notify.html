@@ -14,16 +14,20 @@
 <main class="main">
   <div class="top">
     <button class="menu-btn" aria-label="Open menu"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <div class="lead"><h1 class="t-title">Notifications</h1><p>Send now, schedule for later, or let birthdays and anniversaries run by themselves.</p></div>
+    <div class="lead"><h1 class="t-title">Notifications</h1><p>Messages that go out by themselves, and messages you send yourself.</p></div>
     
   </div>
   
 <div class="seg" id="tabs" role="tablist" aria-label="Notifications" style="margin-bottom:24px">
-  <button role="tab" aria-pressed="true" data-tab="send">Send</button>
-  <button role="tab" aria-pressed="false" data-tab="sched">Scheduled <span class="micro" id="sc">(2)</span></button>
-  <button role="tab" aria-pressed="false" data-tab="auto">Automatic</button>
+  <button role="tab" aria-pressed="true" data-tab="sched">Scheduled</button>
+  <button role="tab" aria-pressed="false" data-tab="manual">Manual</button>
 </div>
-<div class="stack" id="tab-sched" hidden>
+<div class="stack" id="tab-sched">
+  <div class="seg" id="sub" role="tablist" aria-label="Scheduled" style="justify-self:start">
+    <button role="tab" aria-pressed="true" data-sub="auto">Scheduled automatically</button>
+    <button role="tab" aria-pressed="false" data-sub="you">Scheduled by you <span class="micro" id="sc">(2)</span></button>
+  </div>
+<div class="stack" id="sub-you" hidden>
   <section class="panel">
     <header><h2>Waiting to go out</h2><button class="btn small" id="newsched"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Schedule a message</button></header>
     <div class="tbl-wrap"><table><thead><tr><th>Message</th><th>To</th><th>Goes out</th><th class="r">Actions</th></tr></thead><tbody id="sq"></tbody></table></div>
@@ -31,7 +35,7 @@
     <div class="note" style="margin-top:16px"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span>Scheduled messages are sent from our server, so they go out even if you are not logged in.</span></div>
   </section>
 </div>
-<div class="stack" id="tab-auto" hidden>
+<div class="stack" id="sub-auto">
   <div class="note"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span><b>These run every day without you.</b> Our server finds who has a birthday or anniversary and sends at the time you pick. Nothing to press.</span></div>
   
 <section class="panel" id="r-bday" aria-labelledby="h-bday">
@@ -79,8 +83,10 @@
 </section>
   <section class="panel"><div class="rows"><div class="row"><div class="grow"><div class="w6">Gold price alerts</div><div class="small muted">Sent the moment 24K falls to a customer's price. Nothing to schedule.</div></div><a class="btn ghost small" href="gold.html">See who is waiting</a></div></div></section>
 </div>
-<div class="stack" id="tab-send">
+</div>
+<div class="stack" id="tab-manual" hidden>
 <section class="panel">
+  <header><h2>Send a message yourself</h2><span class="tip"><button type="button" class="tipbtn" aria-label="About manual messages" aria-describedby="tip1"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg></button><span class="tipbox" role="tooltip" id="tip1">Send notifications manually. The automatic birthday and anniversary messages are not cancelled.</span></span></header>
   <div class="split">
     <form class="form" id="nf" novalidate>
       <div class="field"><span class="lbl">Start from</span><div class="chips" id="tp"><button type="button" class="chip" aria-pressed="false" data-t="bday">Birthday</button><button type="button" class="chip" aria-pressed="false" data-t="ann">Anniversary</button><button type="button" class="chip" aria-pressed="true" data-t="fest">Festival</button><button type="button" class="chip" aria-pressed="false" data-t="rev">Review request</button></div></div>
@@ -131,7 +137,7 @@ function pv() {
 $('#tp').addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; $$('#tp .chip').forEach(x => x.setAttribute('aria-pressed', x === c)); $('#tt').value = T[c.dataset.t][0]; $('#bd').value = T[c.dataset.t][1]; pv(); });
 $('#when').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#when button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#timef').hidden = b.dataset.w !== 'later'; pv(); });
 ['tt', 'bd', 'aud'].forEach(id => $('#' + id).addEventListener('input', pv));
-$('#nf').addEventListener('submit', e => { e.preventDefault(); if (!$('#tt').value.trim() || !$('#bd').value.trim()) { toast('Add a title and a message first'); return; } const later = $('#when button[aria-pressed=true]').dataset.w === 'later'; if (later) { SQ.push([$('#tt').value, $('#aud').value, new Date($('#dt').value).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })]); drawQ(); } $('#hist').insertAdjacentHTML('afterbegin', '<tr><td><div class="w6">' + $('#tt').value + '</div></td><td>' + $('#aud').value + '</td><td>' + (later ? '24 Dec, 9:00 am' : 'Just now') + '</td><td class="r small ' + (later ? 'muted' : 'ok-t') + '"><span class="dot ' + (later ? 'plum' : 'ok') + '"></span>' + (later ? 'Scheduled' : 'Sent') + '</td></tr>'); toast(later ? 'Scheduled' : 'Sent to ' + $('#aud').selectedOptions[0].dataset.n + ' customers'); });
+$('#nf').addEventListener('submit', e => { e.preventDefault(); if (!$('#tt').value.trim() || !$('#bd').value.trim()) { toast('Add a title and a message first'); return; } const later = $('#when button[aria-pressed=true]').dataset.w === 'later'; if (later) { SQ.push([$('#tt').value, $('#aud').value, new Date($('#dt').value).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })]); drawQ(); } $('#hist').insertAdjacentHTML('afterbegin', '<tr><td><div class="w6">' + $('#tt').value + '</div></td><td>' + $('#aud').value + '</td><td>' + (later ? '24 Dec, 9:00 am' : 'Just now') + '</td><td class="r small ' + (later ? 'muted' : 'ok-t') + '"><span class="dot ' + (later ? 'plum' : 'ok') + '"></span>' + (later ? 'Scheduled' : 'Sent') + '</td></tr>'); toast(later ? 'Scheduled. Find it under Scheduled, then Scheduled by you.' : 'Sent to ' + $('#aud').selectedOptions[0].dataset.n + ' customers'); });
 pv();
 /* tabs */
 const SQ = [['New Year surprise', 'Everyone (248)', '31 Dec, 9:00 am'], ['Republic Day offer', 'Everyone (248)', '26 Jan, 10:00 am']];
@@ -139,13 +145,17 @@ function drawQ() {
   $('#sq').innerHTML = SQ.map((r, i) => '<tr><td><div class="w6">' + r[0] + '</div></td><td>' + r[1] + '</td><td>' + r[2] + '</td><td class="r"><button class="btn quiet small" data-edit="' + i + '">Edit</button><button class="btn quiet small" data-cancel="' + i + '">Cancel</button></td></tr>').join('');
   $('#sq-empty').hidden = SQ.length > 0; $('#sq').closest('.tbl-wrap').hidden = SQ.length === 0; $('#sc').textContent = '(' + SQ.length + ')';
 }
-function tab(n) { $$('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === n)); ['send', 'sched', 'auto'].forEach(t => $('#tab-' + t).hidden = t !== n); }
+function tab(n) { $$('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === n)); ['sched', 'manual'].forEach(t => $('#tab-' + t).hidden = t !== n); }
+function sub(n) { $$('#sub button').forEach(b => b.setAttribute('aria-pressed', b.dataset.sub === n)); ['auto', 'you'].forEach(t => $('#sub-' + t).hidden = t !== n); }
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) tab(b.dataset.tab); });
-function goSend() { tab('send'); $('#when button[data-w=later]').click(); $('#tt').focus(); }
+$('#sub').addEventListener('click', e => { const b = e.target.closest('button'); if (b) sub(b.dataset.sub); });
+$$('.tipbtn').forEach(b => b.addEventListener('click', () => b.parentElement.classList.toggle('open')));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $$('.tip.open').forEach(t => t.classList.remove('open')); });
+function goSend() { tab('manual'); $('#when button[data-w=later]').click(); $('#tt').focus(); }
 $('#newsched').onclick = goSend; $('[data-gosend]').onclick = goSend;
 $('#sq').addEventListener('click', e => {
   const c = e.target.closest('[data-cancel]'), d = e.target.closest('[data-edit]');
-  if (d) { const r = SQ[+d.dataset.edit]; tab('send'); $('#tt').value = r[0]; $('#when button[data-w=later]').click(); pv(); toast('Change it, then press Schedule'); }
+  if (d) { const r = SQ[+d.dataset.edit]; tab('manual'); $('#tt').value = r[0]; $('#when button[data-w=later]').click(); pv(); toast('Change it, then press Schedule'); }
   if (c) { const i = +c.dataset.cancel, r = SQ.splice(i, 1)[0]; drawQ(); toast('Cancelled "' + r[0] + '". Undo?'); $('#toast').style.pointerEvents = 'auto'; $('#toast').onclick = () => { SQ.splice(i, 0, r); drawQ(); $('#toast').classList.remove('show'); }; }
 });
 drawQ();

@@ -257,6 +257,13 @@ td.r, th.r { text-align: right; }
   .panel { padding: var(--s4); }
   .seg button { padding: 0 var(--s3); }
 }
+/* Tooltip */
+.tip { position: relative; display: inline-flex; }
+.tipbtn { width: 44px; height: 44px; border: 0; background: none; color: var(--muted); display: grid; place-items: center; cursor: pointer; border-radius: 12px; margin: -8px; }
+.tipbtn:hover, .tip.open .tipbtn { color: var(--plum); background: var(--sand-soft); }
+.tipbox { position: absolute; right: 0; top: calc(100% + 4px); width: 280px; background: var(--plum-deep); color: #fff; font-size: var(--t-small); line-height: 1.4; padding: var(--s3) var(--s4); border-radius: 12px; box-shadow: 0 12px 28px -8px rgba(42,24,54,.5); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: .15s; z-index: 20; }
+.tip:hover .tipbox, .tip:focus-within .tipbox, .tip.open .tipbox { opacity: 1; visibility: visible; transform: none; }
+
 /* Password show/hide */
 .pw { position: relative; }
 .pw .in { padding-right: 52px; }
